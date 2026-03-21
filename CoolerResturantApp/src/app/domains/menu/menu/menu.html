@@ -1,18 +1,35 @@
- @if (menuInformation().length > 0) {
-  @for (item of menuInformation(); track item.id) {
-    <div>
-      {{ item.id }}
+@if (menuInformation().length > 0) {
+  <div class="container py-5">
+
+    <h2 class="text-center mb-5">Our Menu</h2>
+
+    <div class="row g-4">
+      @for (item of menuInformation(); track item.id) {
+        
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+
+            <div class="card-body text-center">
+              
+              <h5 class="card-title">
+                {{ item.name }}
+              </h5>
+
+              <p class="card-text text-muted">
+                Item #{{ item.id }}
+              </p>
+
+              <h4 class="text-primary">
+                R{{ item.price }}
+              </h4>
+
+            </div>
+
+          </div>
+        </div>
+
+      }
     </div>
 
-    <div>
-      {{ item.name }}
-    </div>
-
-    <div>
-      {{ item.price }}
-    </div>
-
-    <hr />
-  }
+  </div>
 }
-

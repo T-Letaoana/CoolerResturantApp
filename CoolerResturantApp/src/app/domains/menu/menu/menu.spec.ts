@@ -1,22 +1,43 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { MenuComponent } from './menu';
+import { MenuService } from '../data/menu';
+import { of } from 'rxjs';
+import { IMenuResponse } from '../data/i-menu-response';
 
-import { Menu } from './menu';
+describe('MenuComponent', () => {
+  let component: MenuComponent;
+  let fixture: ComponentFixture<MenuComponent>;
 
-describe('Menu', () => {
-  let component: Menu;
-  let fixture: ComponentFixture<Menu>;
+  let mockMenuService: any;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Menu],
-    }).compileComponents();
+  const mockMenu: IMenuResponse[] = [
+    { id: 1, name: 'Bunny Chow', price: 85 },
+    { id: 2, name: 'Boerewors Roll', price: 60 }
+  ];
 
-    fixture = TestBed.createComponent(Menu);
+  beforeEach(() => {
+    mockMenuService = {
+      getMenuInformation: () => of(mockMenu)
+    };
+
+    TestBed.configureTestingModule({
+      imports: [MenuComponent],
+      providers: [
+        { provide: MenuService, useValue: mockMenuService }
+      ],
+    });
+
+    fixture = TestBed.createComponent(MenuComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create component', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should load menu information on init', () => {
+    component.ngOnInit();
+    expect(component.menuInformation()).toEqual(mockMenu);
+    expect(component.menuInformation().length).toBe(2);
   });
 });

@@ -13,11 +13,11 @@ import { Router } from '@angular/router';
 export class HomeComponent implements OnInit, OnDestroy {
   restaurantService = inject(RestaurantService);
   restaurantInformation = signal<IRestaurantResponse | undefined>(undefined);
-  private destoy$ = new Subject<void>();
+  private destroy$ = new Subject<void>();
 
   ngOnInit(): void {
     this.restaurantService.getRestaurantInformation().pipe(
-      takeUntil(this.destoy$)
+      takeUntil(this.destroy$)
     ).subscribe({
       next: (result: IRestaurantResponse) => {
         this.restaurantInformation.set(result);
@@ -29,8 +29,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.destoy$.next();
-    this.destoy$.complete();
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   router = inject(Router);
