@@ -1,1 +1,18 @@
-<p>menu works!</p>
+ @if (menuInformation().length > 0) {
+  @for (item of menuInformation(); track item.id) {
+    <div>
+      {{ item.id }}
+    </div>
+
+    <div>
+      {{ item.name }}
+    </div>
+
+    <div>
+      {{ item.price }}
+    </div>
+
+    <hr />
+  }
+}
+

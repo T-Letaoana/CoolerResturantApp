@@ -1,7 +1,8 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RestaurantService } from '../data/restaurant';
-import { sign } from 'crypto';
 import { IRestaurantResponse } from '../data/i-restaurant-response';
+import { Subject, takeUntil } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -9,15 +10,32 @@ import { IRestaurantResponse } from '../data/i-restaurant-response';
   templateUrl: 'home.html',
   styleUrl: 'home.scss',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   restaurantService = inject(RestaurantService);
-  restaurantInformation = signal<IRestaurantResponse | undefined> (undefined);
+  restaurantInformation = signal<IRestaurantResponse | undefined>(undefined);
+  private destoy$ = new Subject<void>();
 
   ngOnInit(): void {
-    this.restaurantService.getRestaurantInformation().subscribe(
-      result => {
+    this.restaurantService.getRestaurantInformation().pipe(
+      takeUntil(this.destoy$)
+    ).subscribe({
+      next: (result: IRestaurantResponse) => {
         this.restaurantInformation.set(result);
-      }
-    );
+      },
+      error: (err: Error) => {
+        console.error('Error fetching restaurant information:', err);
+      },
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destoy$.next();
+    this.destoy$.complete();
+  }
+
+  router = inject(Router);
+
+  goToMenu() {
+    this.router.navigate(['/menu']);
   }
 }

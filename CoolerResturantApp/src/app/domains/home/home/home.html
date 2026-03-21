@@ -1,9 +1,19 @@
-<div>
-    Hi
-</div>
-
  @if (restaurantInformation()) {
     <div>
-        {{ restaurantInformation()!.name }}
+      Welcome to {{ restaurantInformation()!.name }}
     </div>
+
+    <div>
+      {{ restaurantInformation()!.description }}
+    </div>
+
+    <div>
+      {{ restaurantInformation()!.phone }}
+    </div>
+
+    <div>
+      {{ restaurantInformation()!.address }}
+    </div>
+
+    <button (click)="goToMenu()">Menu</button>
 }
